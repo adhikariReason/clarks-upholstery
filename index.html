@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clark's Upholstery, Jonesboro (concept demo)</title>
+<meta name="description" content="Concept website for a upholstery shop in Jonesboro, Arkansas. Not the official site.">
+<style>
+@font-face{font-family:"Besley";src:url(fonts/besley.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Source Sans";src:url(fonts/source-sans.woff2) format("woff2");font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.1875rem/1.55 var(--text);overflow-wrap:break-word}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+h1,h2{font-family:var(--head);line-height:1.05}
+h2{font-size:clamp(1.875rem,4.4vw,3rem)}
+.in{max-width:1080px;margin:0 auto;padding-inline:clamp(1.125rem,4vw,2.5rem)}
+.note{background:#1b1b1f;color:#fff;font-size:.9375rem;padding:.5rem 0}
+section{padding-block:clamp(2.75rem,6.5vw,5rem)}
+.btn{display:inline-block;text-decoration:none;text-align:center;font-weight:750;font-size:1.25rem;line-height:1.25;padding:.9rem 1.5rem;border-radius:var(--r,4px);border:3px solid var(--callbg);background:var(--callbg);color:var(--callink)}
+.btn.two{background:transparent;border-color:currentColor;color:inherit}
+.btn:hover{text-decoration:underline;text-underline-offset:.2em}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+address{font-style:normal;font-weight:650;font-size:1.3125rem;line-height:1.4;margin:1rem 0 1.5rem}
+table{border-collapse:collapse;width:100%;max-width:26rem}
+th,td{text-align:left;font-weight:400;padding:.45rem 0;border-bottom:1px solid var(--line)}
+td{text-align:right;font-variant-numeric:tabular-nums}
+.now th,.now td{font-weight:750}
+.small{font-size:1rem;margin-top:.9rem}
+.find{display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem 3.5rem}
+.map{position:relative;min-height:24rem;display:grid;place-items:center;text-align:center;padding:1.5rem;background:var(--mapbg)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:1.1875rem;padding:1rem 0}
+details p{padding-bottom:1.25rem;max-width:38em}
+.faq{margin-top:1.25rem;border-top:3px solid var(--ink)}
+footer{background:var(--foot);color:#fff;padding-block:2rem}
+.bar{display:none}
+@media(max-width:760px){
+ .find{grid-template-columns:1fr}.map{min-height:19rem}
+ .bar{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:1.5fr 1fr;gap:.6rem;background:var(--foot);color:#fff;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom))}
+ .bar .btn{padding:.7rem .4rem;font-size:1.125rem}
+ body{padding-bottom:4.75rem}
+}
+
+:root{--bg:#fff;--ink:#22302a;--head:Besley,Georgia,serif;--text:"Source Sans",Arial,sans-serif;--focus:#b4441c;--line:#c4cfc6;--mapbg:#dde6df;--foot:#173b2f;--callbg:#e9b430;--callink:#1d2a24;--r:2px}
+body{font-size:1.25rem}
+h1,h2{color:#1d4d3c;font-weight:800;letter-spacing:-.015em}
+.hero{background:#dbe5dd;padding-block:clamp(1.75rem,4vw,3.25rem)}
+.hero .in{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem 3rem;align-items:center}
+h1{font-size:clamp(2.75rem,7.4vw,5.5rem);line-height:.98}
+.lead{font-size:1.4375rem;line-height:1.4;margin-top:1.75rem;max-width:24em}
+.status{margin-top:.75rem}
+.chair svg{display:block;width:100%;max-width:25rem;margin:auto;height:auto}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:.75rem}
+.pick button{width:3.5rem;height:3.5rem;border:3px solid #fff;padding:0;cursor:pointer;background:none;border-radius:0;outline:1px solid #7d9285}
+.pick button[aria-pressed=true]{outline:4px solid #173b2f}
+.pick button:focus-visible{outline:4px solid var(--focus)}
+.pick svg{display:block;width:100%;height:100%}
+.chair p{text-align:center;font-size:1rem;margin-top:.7rem}
+.list{margin-top:1.75rem;columns:2;column-gap:3.5rem}
+.list li{font:700 clamp(1.25rem,2.4vw,1.625rem)/1.25 var(--head);padding:.7rem 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.under{margin-top:1.75rem;max-width:36em}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.work img{width:100%;height:100%;object-fit:cover}.work img:first-child{grid-column:1/-1;height:auto}.work img+img{aspect-ratio:4/5}
+.call{background:#1d4d3c;color:#fff}.call h2{color:#fff}
+.call ol{margin:1.5rem 0 0;padding-left:1.5rem;max-width:36em}.call li{padding:.45rem 0 .45rem .35rem}
+.said blockquote{border-left:6px solid #e9b430;padding-left:1.25rem;font-size:1.3125rem;max-width:32em}
+.said blockquote+blockquote{margin-top:1.75rem}
+.said .first{font:600 clamp(1.5rem,3.4vw,2.25rem)/1.3 var(--head);color:#1d4d3c;max-width:24em}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.hero .acts{display:none}.list{columns:1}.chair svg{max-width:17rem}.chair .pick svg{max-width:none}}
+/* Map loads only on request, and the privacy note stays folded in the footer */
+.map{align-content:center;gap:.9rem}
+.showmap{font-family:inherit;font-weight:700;font-size:1.125rem;line-height:1.25;color:inherit;background:#fff;border:2px solid currentColor;border-radius:var(--r,4px);padding:.75rem 1.25rem;cursor:pointer}
+footer .priv{margin:.75rem 0 0;border:0;font-size:1rem}
+footer .priv summary{display:inline-block;list-style:none;font-size:1rem;font-weight:400;padding:.35rem 0;text-decoration:underline;text-underline-offset:.2em}
+footer .priv summary::-webkit-details-marker{display:none}
+footer .priv p{padding:.35rem 0 0;max-width:42em}
+.who{display:block;font:650 1.0625rem/1.4 var(--text);margin-top:.6rem;letter-spacing:0}
+</style>
+</head>
+<body>
+<div class="note"><div class="in">Concept demo for a portfolio. This is not the official website.</div></div>
+<header class="hero"><div class="in">
+ <div><h1>Clark's Upholstery</h1>
+ <p class="lead">Chairs, stools, cushions and seats, recovered and repaired in Jonesboro.</p>
+ <p class="status">On Google, the hours are 9:00 to 5:00 every day.</p>
+ <div class="acts"><a class="btn" href="tel:+18709327068">Call 870-932-7068</a><a class="btn two" href="https://www.google.com/maps/dir/?api=1&amp;destination=Clark%27s+Upholstery+1605+Darrick+Cir%2C+Jonesboro%2C+AR+72405&amp;destination_place_id=ChIJ24kA7SIr1IcRxYxIvxZI1R0">Get directions</a></div></div>
+ <div class="chair">
+  <svg id="chair" viewBox="0 0 400 380" role="img" aria-label="Drawing of an armchair covered in the fabric you pick">
+   <defs>
+    <pattern id="f1" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#9e3b2f"/><rect width="7" height="34" fill="#f0dfc0"/><rect x="13" width="2" height="34" fill="#f0dfc0"/></pattern>
+    <pattern id="f2" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#f4f1e6"/><rect width="14" height="28" fill="#2c5a86" opacity=".55"/><rect width="28" height="14" fill="#2c5a86" opacity=".55"/></pattern>
+    <pattern id="f3" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#6b6f52"/><path d="M0 12 6 0h6L6 12zM12 0h6l6 12h-6zM0 24l6-12h6L6 24zM12 12h6l6 12h-6z" fill="#8d9170"/></pattern>
+    <pattern id="f4" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#8a5a34"/><circle cx="3" cy="4" r="1" fill="#7a4d2b"/><circle cx="8" cy="8" r="1" fill="#99683f"/></pattern>
+    <pattern id="f5" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#e9b430"/><path d="M20 4 32 20 20 36 8 20z" fill="#1d4d3c"/><path d="M20 13l5 7-5 7-5-7z" fill="#f7ecd0"/></pattern>
+   </defs>
+   <path d="M92 330h20l-5 42H97zM288 330h20l-5 42h-10z" fill="#4a2f1d"/>
+   <g class="fab" fill="url(#f1)" stroke="#26201c" stroke-width="4" stroke-linejoin="round">
+    <path d="M88 220C78 120 82 52 118 32c42-22 122-22 164 0 36 20 40 88 30 188z"/>
+    <path d="M110 268h180v66H110z"/>
+    <path d="M106 212h188c10 0 14 8 14 28s-4 30-14 30H106c-10 0-14-10-14-30s4-28 14-28z"/>
+    <path d="M112 336H62c-8 0-12-5-12-14V202c0-26 14-40 34-40s34 14 34 40v134zM288 336h50c8 0 12-5 12-14V202c0-26-14-40-34-40s-34 14-34 40v134z"/>
+   </g>
+  </svg>
+  <div class="pick" role="group" aria-label="Pick a fabric"><button type="button" data-f="f1" aria-label="Stripe" aria-pressed="true"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="url(#f1)"/></svg></button><button type="button" data-f="f2" aria-label="Gingham" aria-pressed="false"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="url(#f2)"/></svg></button><button type="button" data-f="f3" aria-label="Herringbone" aria-pressed="false"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="url(#f3)"/></svg></button><button type="button" data-f="f4" aria-label="Leather" aria-pressed="false"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="url(#f4)"/></svg></button><button type="button" data-f="f5" aria-label="Diamond" aria-pressed="false"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="url(#f5)"/></svg></button></div>
+  <p>Pick a fabric. These patterns are only examples.</p>
+ </div>
+</div></header>
+<main>
+<section><div class="in"><h2>Will they take on yours?</h2>
+ <p class="under">Customers have reviewed or posted photos of all of these.</p>
+ <ul class="list"><li>Dining room chairs</li><li>A rocking chair</li><li>Kitchen barstools</li><li>A window seat</li><li>A torn outdoor hammock</li><li>Boat seats</li></ul>
+ <p class="under">If yours isn't on the list, call and describe it.</p></div></section>
+<section style="padding-top:0"><div class="in"><h2>Photos customers posted</h2><div class="work"><img src="photos/boat-seats.jpg" width="1211" height="676" alt="White and tan boat seats on a Larson boat" loading="lazy"><img src="photos/green-chair.jpg" width="507" height="810" alt="A green armchair with a buttoned back" loading="lazy"><img src="photos/paisley-chair.jpg" width="507" height="850" alt="A blue-green paisley armchair with a matching footstool" loading="lazy"></div></div></section>
+<section class="call"><div class="in"><h2>Have this ready when you call</h2>
+ <ol><li>What the piece is, and how many you have.</li><li>What's wrong with it. Say if it's the fabric, the padding, or something loose in the frame.</li><li>Rough measurements: width, depth and height.</li><li>Whether you already have fabric or want to look at some.</li></ol>
+ <div class="acts"><a class="btn" href="tel:+18709327068">Call 870-932-7068</a></div></div></section>
+<section class="said"><div class="in">
+ <blockquote class="first">“I had some dining room chairs recovered and Clark's Upholstery did an excellent job! They were very quick with the work and the end result was more lovely than I was expecting!”<span class="who">Erin C.</span></blockquote><blockquote style="margin-top:2.25rem">“Mr. Clark even made some repairs to make my chair last longer.”<span class="who">Katherine F.</span></blockquote><blockquote>“Mr. Clark repaired an outdoor hammock for us by sewing up the sides where the stitching had broken from being outdoors.”<span class="who">Jon G.</span></blockquote><blockquote>“Their selection of fabrics is great.”<span class="who">Donna H.</span></blockquote>
+ <p class="small" style="margin-top:1.75rem">From four customers' Google reviews. <a href="https://www.google.com/maps/search/?api=1&amp;query=Clark%27s+Upholstery+1605+Darrick+Cir%2C+Jonesboro%2C+AR+72405&amp;query_place_id=ChIJ24kA7SIr1IcRxYxIvxZI1R0">Read all of them on Google</a></p></div></section>
+<section style="padding-top:0"><div class="in find"><div><h2>Find the shop</h2><address>1605 Darrick Cir<br>Jonesboro, AR 72405<br><a href="tel:+18709327068">870-932-7068</a></address><table><tbody><tr data-d="1"><th scope="row">Monday</th><td>9:00 to 5:00</td></tr><tr data-d="2"><th scope="row">Tuesday</th><td>9:00 to 5:00</td></tr><tr data-d="3"><th scope="row">Wednesday</th><td>9:00 to 5:00</td></tr><tr data-d="4"><th scope="row">Thursday</th><td>9:00 to 5:00</td></tr><tr data-d="5"><th scope="row">Friday</th><td>9:00 to 5:00</td></tr><tr data-d="6"><th scope="row">Saturday</th><td>9:00 to 5:00</td></tr><tr data-d="0"><th scope="row">Sunday</th><td>9:00 to 5:00</td></tr></tbody></table><p class="small">Call before you load up the furniture, so you know someone is there.</p></div><div class="map" data-title="Map to 1605 Darrick Cir, Jonesboro" data-map="https://www.google.com/maps?q=Clark%27s+Upholstery+1605+Darrick+Cir%2C+Jonesboro%2C+AR+72405&amp;z=15&amp;output=embed"><button class="showmap" type="button">Show the map</button><a href="https://www.google.com/maps/search/?api=1&amp;query=Clark%27s+Upholstery+1605+Darrick+Cir%2C+Jonesboro%2C+AR+72405&amp;query_place_id=ChIJ24kA7SIr1IcRxYxIvxZI1R0">Open in Google Maps</a></div></div></section>
+<section style="padding-top:0"><div class="in"><h2>Common questions</h2><div class="faq">
+ <details><summary>Is it worth recovering, or should I buy new?</summary><p>If the frame is solid and doesn't wobble, it's worth asking for a price. Call and describe it.</p></details>
+ <details><summary>How long does it take?</summary><p>It depends on the piece and the fabric. Ask when you call, and mention any date you need it by.</p></details>
+ <details><summary>How do I pay?</summary><p>Ask before you pick up. One directory says they take checks.</p></details></div></div></section>
+</main>
+<footer><div class="in"><p>Clark's Upholstery, 1605 Darrick Cir, Jonesboro, AR 72405</p><p class="small">Student concept, not affiliated with or approved by the business.</p><p class="small">Photos and reviews are from the Google listing.</p><details class="priv"><summary>Privacy</summary><p>This site has no cookies, forms or visitor tracking, and it doesn't store anything about you. If you tap Show the map, the map comes from Google, which can see your IP address and may set its own cookies. The company that hosts this site may keep basic visit logs.</p></details></div></footer>
+<nav class="bar" aria-label="Contact"><a class="btn" href="tel:+18709327068">Call</a><a class="btn two" href="https://www.google.com/maps/dir/?api=1&amp;destination=Clark%27s+Upholstery+1605+Darrick+Cir%2C+Jonesboro%2C+AR+72405&amp;destination_place_id=ChIJ24kA7SIr1IcRxYxIvxZI1R0">Directions</a></nav>
+<script>
+// Shop time, whatever time zone the visitor is in. Times are minutes after midnight.
+(function(){
+ var H=[[540,1020],[540,1020],[540,1020],[540,1020],[540,1020],[540,1020],[540,1020]],NAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ function t(m){var h=Math.floor(m/60),n=m%60;return m===720?'noon':((h%12)||12)+':'+(n<10?'0':'')+n+(h<12?' am':' pm')}
+ var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'long',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+ var d=NAMES.indexOf(p.weekday),m=+p.hour*60+ +p.minute,md=p.month+'/'+p.day,s,i;
+ var row=document.querySelector('[data-d="'+d+'"]');if(row)row.classList.add('now');
+ var holiday=['1/1','7/4','12/24','12/25'].indexOf(md)>=0||(p.month==='11'&&d===4&&+p.day>=22&&+p.day<=28);
+ if(holiday)s='It\'s a holiday. Call to check today\'s hours.';
+ else if(H[d]&&m>=H[d][0]&&m<H[d][1])s='Open now until '+t(H[d][1])+'.';
+ else if(H[d]&&m<H[d][0])s='Closed right now. Opens at '+t(H[d][0])+' today.';
+ else for(i=1;i<8;i++){var n=(d+i)%7;if(H[n]){s='Closed right now. Opens '+(i===1?'tomorrow':NAMES[n])+' at '+t(H[n][0])+'.';break}}
+ document.querySelectorAll('.status').forEach(function(e){e.textContent=s});
+})();
+
+// Recover the chair in the fabric you tap
+document.querySelectorAll('.pick button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelector('.fab').setAttribute('fill','url(#'+b.dataset.f+')');
+ document.querySelectorAll('.pick button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+})});
+// Nothing loads from Google until someone asks for the map
+document.querySelector('.showmap').addEventListener('click',function(){
+ var f=document.createElement('iframe'),m=this.parentNode;f.title=m.dataset.title;f.src=m.dataset.map;m.appendChild(f);f.tabIndex=-1;f.focus();
+});
+</script>
+</body>
+</html>
